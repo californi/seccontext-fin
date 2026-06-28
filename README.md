@@ -1,6 +1,6 @@
 # SecContext-Fin Replication Package
 
-This repository supports the paper **"SecContext-Fin: Evidence-Grounded Red/Blue LLM Security Analysis"**.
+This repository supports the paper **"SecContext-Fin: Structuring LLM-Based Red/Blue Security Tools for the Secure Software Development Lifecycle"**.
 
 SecContext-Fin organizes preliminary vulnerability findings from FinSim into Security Context Cards, structured red/blue prompts, LLM responses, and an audit registry. The package is intended for open science, replication, and future tool-building work.
 
@@ -9,10 +9,9 @@ SecContext-Fin organizes preliminary vulnerability findings from FinSim into Sec
 Suggested public URL after publication:
 
 ```text
-https://github.com/OWNER/seccontext-fin
+https://github.com/californi/seccontext-fin
 ```
 
-Replace `OWNER` with the GitHub user or organization that will host the repository. The same URL placeholder is marked in the paper with `\bento{}`.
 
 ## Contents
 
