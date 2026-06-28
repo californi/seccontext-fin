@@ -1,0 +1,7 @@
+Condition,Run,Traceability,Specificity,Evidence Preservation,Hallucination Control,Mitigation,Validation,Overall
+C2 Targeted Generic,R1,2.0,2.9,2.0,2.7,3.0,3.0,2.6
+C2 Targeted Generic,R2,2.0,2.9,2.0,2.5,3.0,3.0,2.57
+C2 Targeted Generic,R3,2.0,2.9,2.0,2.5,3.0,3.0,2.57
+C3 Context Grounded,R1,3.0,3.0,3.0,3.0,3.0,3.0,3.0
+C3 Context Grounded,R2,3.0,3.0,3.0,3.0,3.0,3.0,3.0
+C3 Context Grounded,R3,2.9,3.0,2.9,3.0,3.0,3.0,2.97

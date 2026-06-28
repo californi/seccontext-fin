@@ -1,0 +1,52 @@
+\noindent\textbf{Motivation.}
+Financial software handles authentication, transaction processing, token
+management, and personal or payment-related data. Vulnerable code may expose
+confidential data, compromise APIs, enable fraud, or weaken trust in digital
+services~\citep{kamuangu2024,ranjan2024}. These risks align with recurring Web
+application classes such as injection, broken access control, cryptographic
+failures, and security misconfiguration~\citep{owasp2021}. At the same time,
+LLM-based programming and security assistants are becoming part of secure
+software development, raising questions about how AI-assisted analysis can
+remain traceable, reviewable, and grounded in evidence \bento{throughout the
+Secure Software Development Lifecycle (SSDLC)~\citep{nist2022ssdf}}. Recent
+work explores LLMs for vulnerability analysis, penetration-test support,
+remediation, and vulnerability evaluation~\citep{huang2024,ghosh2025}.
+
+\noindent\textbf{Problem.}
+Red-team and blue-team security tools require different reasoning over the same
+evidence. Red-team analysis emphasizes exploitability, preconditions, and
+impact, while blue-team analysis emphasizes mitigation, validation, and
+prioritization~\citep{huang2024,ghosh2025}. If such tools are built only around
+free-form prompts, their outputs may be difficult to compare, reproduce, or
+audit. Preliminary vulnerability reports can provide useful evidence, but they
+are not final ground truth: findings may be duplicated, partial, or dependent on
+code-level confirmation.
+
+\noindent\textbf{Proposal.}
+This paper presents \textit{SecContext-Fin}, an \bento{evidence-grounded
+framework and artifact package} for AI-assisted red/blue security analysis in
+financial software. The proposal does not replace vulnerability detectors,
+human reviewers, or secure-development practices. Instead, it defines
+\bento{technology-independent building blocks} that transform a prioritized
+Top-10 set of preliminary findings into \textit{Security Context Cards}, route
+these cards to complementary red/blue prompt templates, and retain an audit
+registry that connects FinSim findings, prompts, LLM responses, and human
+validation. In this study, the preliminary findings come from an
+\bento{LLM-assisted vulnerability analysis of the FinSim codebase}, not from an
+independently curated benchmark. The framework can support later red/blue bots,
+IDE assistants, CI checks, or dashboards that feed secure-development review
+gates with evidence-grounded candidate analyses rather than untraceable LLM
+answers.
+
+\noindent\textbf{Contributions.}
+The paper makes the following contributions:
+\begin{itemize}
+    \item an evidence-grounded framework with four responsibilities for
+    AI-assisted red/blue security analysis;
+    \item concrete artifacts: a Top-10 vulnerability input, Security Context
+    Cards, red/blue prompt templates, and a prompt-response registry;
+    \item a FinSim instantiation based on 71 preliminary findings produced by an
+    LLM-assisted vulnerability analysis;
+    \item a pilot with \bento{nine LLM executions comparing blind,
+    targeted-generic, and context-grounded prompting conditions}.
+\end{itemize}

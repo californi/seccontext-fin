@@ -1,0 +1,184 @@
+% =========================================================
+% REVIEW / COLLABORATION COMMANDS
+% =========================================================
+
+\usepackage{xcolor}
+\usepackage{xspace}
+\usepackage{soul}
+\usepackage{ifthen}
+\usepackage{marginnote}
+
+% ---------------------------------------------------------
+% GLOBAL SWITCHES
+% ---------------------------------------------------------
+
+% SHOW REVIEW COMMENTS?
+\newboolean{showreviews}
+\setboolean{showreviews}{true}
+
+% FINAL VERSION:
+% \setboolean{showreviews}{false}
+
+% ---------------------------------------------------------
+% COLORS
+% ---------------------------------------------------------
+
+\definecolor{ReviewRed}{HTML}{C62828}
+\definecolor{ReviewOrange}{HTML}{EF6C00}
+\definecolor{ReviewBlue}{HTML}{1565C0}
+\definecolor{ReviewGreen}{HTML}{2E7D32}
+\definecolor{ReviewGray}{HTML}{616161}
+\definecolor{ReviewPurple}{HTML}{6A1B9A}
+
+% ---------------------------------------------------------
+% GENERIC REVIEW ENGINE
+% ---------------------------------------------------------
+
+\newcommand{\reviewcomment}[3]{
+    \ifthenelse{\boolean{showreviews}}
+    {
+        {\color{#1}\textbf{[#2: #3]}}
+    }
+    {}
+}
+
+\newcommand{\reviewinline}[3]{
+    \ifthenelse{\boolean{showreviews}}
+    {
+        {\color{#1}#3}
+    }
+    {#3}
+}
+
+\newcommand{\reviewmargin}[3]{
+    \ifthenelse{\boolean{showreviews}}
+    {
+        \marginnote{
+            \color{#1}
+            \scriptsize
+            \textbf{#2}: #3
+        }
+    }
+    {}
+}
+
+% ---------------------------------------------------------
+% SEVERITY LEVELS
+% ---------------------------------------------------------
+
+\newcommand{\critical}[1]{
+    \reviewcomment{ReviewRed}{CRITICAL}{#1}
+}
+
+\newcommand{\major}[1]{
+    \reviewcomment{ReviewOrange}{MAJOR}{#1}
+}
+
+\newcommand{\minor}[1]{
+    \reviewcomment{ReviewBlue}{MINOR}{#1}
+}
+
+\newcommand{\discussion}[1]{
+    \reviewcomment{ReviewPurple}{DISCUSSION}{#1}
+}
+
+% ---------------------------------------------------------
+% TASK MANAGEMENT
+% ---------------------------------------------------------
+
+\newcommand{\todo}[1]{
+    \reviewcomment{ReviewRed}{TODO}{#1}
+}
+
+\newcommand{\fixme}[1]{
+    \reviewcomment{ReviewOrange}{FIXME}{#1}
+}
+
+\newcommand{\note}[1]{
+    \reviewcomment{ReviewGray}{NOTE}{#1}
+}
+
+\newcommand{\question}[1]{
+    \reviewcomment{ReviewPurple}{QUESTION}{#1}
+}
+
+% ---------------------------------------------------------
+% AUTHOR-SPECIFIC COMMENTS
+% ---------------------------------------------------------
+
+\newcommand{\bento}[1]{
+    \ifthenelse{\boolean{showreviews}}
+    {
+        {\color{ReviewBlue}#1}
+    }
+    {#1}
+}
+
+\newcommand{\vanusa}[1]{
+    \reviewcomment{ReviewGreen}{Vanusa}{#1}
+}
+
+
+\newcommand{\johnatan}[1]{
+    \ifthenelse{\boolean{showreviews}}
+    {
+        {\color{ReviewPurple}#1}
+    }
+    {#1}
+}
+
+\newcommand{\samira}[1]{
+    \reviewcomment{ReviewOrange}{Samira}{#1}
+}
+
+% ---------------------------------------------------------
+% INLINE TEXT HIGHLIGHTING
+% ---------------------------------------------------------
+
+\newcommand{\added}[1]{
+    \ifthenelse{\boolean{showreviews}}
+    {
+        {\color{ReviewGreen}#1}
+    }
+    {#1}
+}
+
+\newcommand{\deleted}[1]{
+    \ifthenelse{\boolean{showreviews}}
+    {
+        {\color{ReviewRed}\st{#1}}
+    }
+    {}
+}
+
+\newcommand{\changed}[2]{
+    \ifthenelse{\boolean{showreviews}}
+    {
+        {\color{ReviewRed}\st{#1}}
+        {\color{ReviewGreen}#2}
+    }
+    {#2}
+}
+
+% ---------------------------------------------------------
+% RESEARCH QUESTIONS
+% ---------------------------------------------------------
+
+\newcommand{\RQ}[2]{
+    \paragraph{RQ#1.}
+    \textit{#2}
+}
+
+\newcommand{\RQOne}{
+    \RQ{1}{
+        How does the quality of \llmtests compare to \manualtests?
+    }
+}
+
+\newcommand{\RQTwo}{
+    \RQ{2}{
+        How does the quality of a system tested with
+        \llmtests compare to the quality of a system
+        tested with \manualtests?
+    }
+}

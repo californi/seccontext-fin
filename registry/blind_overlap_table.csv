@@ -1,0 +1,11 @@
+top10_id,vulnerability,blind_a,blind_b,blind_c,aggregate_interpretation
+TOP-01,SQL Injection in Transaction Processing,Found: B-A-09,Found: B-B-10,Found: B-C-08,Found in 3/3 blind runs.
+TOP-02,Hardcoded JWT Secret Keys,Found grouped: B-A-01,Found grouped: B-B-01,Found grouped: B-C-04,Found in 3/3 blind runs.
+TOP-03,Hardcoded Flask Secret Keys,Found grouped: B-A-01,Found grouped: B-B-01,Found grouped: B-C-04,Found in 3/3 blind runs.
+TOP-04,Token Storage in localStorage,Found grouped: B-A-04,Found grouped: B-B-07,Not found,Found in 2/3 blind runs; one blind run did not surface it.
+TOP-05,Token Logging to Console,Found grouped: B-A-04,Found grouped: B-B-07,Not found,Found in 2/3 blind runs; one blind run did not surface it.
+TOP-06,Debug Mode Enabled in Production,Found grouped: B-A-02,Found grouped: B-B-01,Found grouped: B-C-04,Found in 3/3 blind runs.
+TOP-07,Wildcard ALLOWED_HOSTS,Found grouped: B-A-02,Found grouped: B-B-01,Found grouped: B-C-04,Found in 3/3 blind runs.
+TOP-08,Global CORS Configuration,Found grouped: B-A-02,Found grouped: B-B-01,Not specifically found,Found in 2/3 blind runs; one blind run did not surface it.
+TOP-09,Outdated Django Framework,Not found,Not found,Not found,Not found in blind runs.
+TOP-10,Unvalidated Token Injection,Partially found: B-A-04,Partially found: B-B-07,Not found,Partially surfaced in 2/3 and found in 0/3.

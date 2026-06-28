@@ -1,0 +1,16 @@
+LLM-based security tools can support vulnerability analysis, exploitation
+reasoning, and mitigation planning, but their outputs are difficult to reuse in
+\bento{secure development decisions} when detached from code evidence and review
+gates. This paper presents SecContext-Fin, an \bento{evidence-grounded framework}
+that transforms a prioritized Top-10 vulnerability input into auditable
+red-team and blue-team LLM analyses. SecContext-Fin organizes four
+responsibilities: Evidence Framing, Context Construction, Red/Blue LLM Analysis,
+and Audit and Learning. We instantiate the proposal with FinSim, an open-source
+financial simulation system. An LLM-assisted preliminary analysis of FinSim
+produced 71 candidate findings; the Top-10 subset is used to construct Security
+Context Cards, structured red/blue prompt templates, and a prompt-response
+registry. A pilot with \bento{nine LLM executions} compares blind,
+targeted-generic, and context-grounded prompting conditions. The goal is not to
+replace detectors or human reviewers, but to provide \bento{reproducible
+building blocks} for AI-assisted security tools that reason over explicit
+evidence before influencing secure-development decisions.

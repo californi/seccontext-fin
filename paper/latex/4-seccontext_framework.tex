@@ -1,0 +1,69 @@
+\noindent\textbf{Framework Scope.}
+SecContext-Fin turns prioritized vulnerability findings into auditable red/blue
+LLM security-analysis tasks. Its scope is the \bento{analysis-support layer}
+around the target system, leaving model providers, IDEs, CI tools, dashboards,
+and deployment choices open.
+
+\begin{table*}[t]
+\caption{SecContext-Fin responsibilities and artifacts.}
+\label{tab:artifacts}
+\centering
+\scriptsize
+\begin{tabular}{p{0.20\textwidth}p{0.34\textwidth}p{0.36\textwidth}}
+\toprule
+\textbf{Responsibility} & \textbf{Internal components} & \textbf{Purpose} \\
+\midrule
+Evidence Framing & FinSim Context; Top-10 Input &
+Scopes the system and prioritized candidate findings. \\
+Context Construction & Evidence Base; Card Builder; Security Context Cards &
+Normalizes each finding with asset, code evidence, weakness, severity, assumptions, mitigation, and validation. \\
+Red/Blue LLM Analysis & Prompt Orchestration; Red-Team Role; Blue-Team Role &
+Generates role-specific reasoning about exploitability, mitigation, uncertainty, and evidence gaps. \\
+Audit and Learning & Audit Registry; Human Review Gate; Knowledge Reuse &
+Records prompts and responses and preserves reviewed knowledge for later executions. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\textwidth]{figures/seccontext_fin_architecture.pdf}
+\Description{SecContext-Fin framework diagram with four responsibility regions: Evidence Framing, Context Construction, Red/Blue LLM Analysis, and Audit and Learning. Inputs include the FinSim codebase, Top-10 vulnerability findings, source-code evidence, and the red/blue analysis goal. Outputs include an SSDLC review package and reviewed knowledge reuse.}
+\caption{SecContext-Fin framework organized by responsibility. Rounded regions denote logical responsibilities; component boxes denote internal artifacts or functions; document shapes denote input/output artifacts; arrows denote information dependencies and reviewed knowledge reuse.}
+\label{fig:seccontext-architecture}
+\end{figure*}
+
+\noindent\textbf{Evidence Framing.}
+Figure~\ref{fig:seccontext-architecture} is read from left to right. A security
+analyst starts from the FinSim codebase and a prioritized Top-10 set obtained
+from a preliminary LLM-assisted vulnerability analysis. Evidence Framing scopes
+the system, the candidate finding, and the security question; it \bento{does not
+confirm final vulnerability correctness}.
+
+\noindent\textbf{Context Construction.}
+Context Construction connects each Top-10 item to source-code evidence such as
+files, line ranges, snippets, and vulnerability class. The Evidence Base stores
+candidate facts, the Card Builder normalizes them, and the Security Context
+Cards expose fields such as \texttt{finding\_id}, asset, \texttt{code\_evidence},
+weakness, severity, assumptions, mitigation, and validation.
+
+\noindent\textbf{Red/Blue LLM Analysis.}
+Prompt Orchestration uses the cards to instantiate structured red/blue prompts.
+The red-team role focuses on exploitability, attacker preconditions, impact, and
+missing evidence; the blue-team role focuses on mitigation, prioritization,
+validation, and regression tests. These are \bento{logical tool roles, not
+mandatory bots}.
+
+\noindent\textbf{Audit and Learning.}
+The Audit Registry records the finding, card, prompt, response, prompting
+condition, and reviewer status. The Human Review Gate checks whether the LLM
+preserved evidence, introduced unsupported claims, or produced actionable
+validation steps before any review package influences triage, remediation, or
+tests. \bento{The resulting SSDLC review package is the handoff artifact: it
+keeps accepted evidence, role-specific reasoning, mitigation tasks, validation
+checks, and rejected or uncertain claims that should not be reused without
+further review.} Knowledge Reuse stores reviewed cards, accepted prompt patterns, rejected
+claims, and validation checks; the dashed path denotes \bento{reviewed reuse,
+not blind reuse of prior LLM answers}. Constraints and variation points at the
+bottom of the figure delimit the framework: preserve evidence, avoid treating
+LLMs as oracles, and vary providers or integrations without changing the logic.

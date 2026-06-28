@@ -1,0 +1,70 @@
+\noindent\textbf{FinSim and the Top-10 Input.}
+We instantiate SecContext-Fin with FinSim, an open-source financial simulator
+from Carnegie Mellon University Software Engineering Institute~\citep{cmusei2019finsim}.
+FinSim models merchants, credit-card processors, and banks, and includes
+security-relevant concerns such as token handling, database access,
+configuration, and dependencies. An LLM-assisted preliminary analysis produced
+71 candidate findings with file path, line range, snippet, vulnerability
+family, OWASP mapping, likelihood, impact, severity, confidence, mitigation, and
+status. \bento{In the current dataset, the initial table was produced by
+applying LLM prompts to inspect FinSim and then organizing the findings in a
+spreadsheet; the Top-10 follows the spreadsheet priority ordering.}
+
+Table~\ref{tab:finsim-findings} presents the prioritized subset as \bento{an
+input artifact, not a validated vulnerability benchmark}. This lets the case
+study focus on how candidate findings become auditable cards, prompts,
+responses, and registry entries.
+
+\begin{table}[t]
+\caption{Controlled Top-10 FinSim input used to instantiate SecContext-Fin.}
+\label{tab:finsim-findings}
+\centering
+\scriptsize
+\begin{tabular}{@{}clcc@{}}
+\toprule
+\textbf{Rank} & \textbf{Finding family} & \textbf{Severity} & \textbf{Use} \\
+\midrule
+1 & SQL injection & Critical & R/B \\
+2--3 & Hardcoded secrets & Critical & Blue \\
+4 & Browser token storage & High & R/B \\
+5 & Token logging & High & Blue \\
+6--8 & Misconfiguration & High & Blue \\
+9 & Outdated dependency & High & Blue \\
+10 & Token injection & High & R/B \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Cards, Prompts, and Pilot.}
+For each Top-10 item, we created a Security Context Card using
+Table~\ref{tab:artifacts}. Cards preserve the connection between the FinSim
+finding and its evidence while adding assumptions, mitigation ideas, and
+validation ideas. We then instantiated red-team and blue-team prompt templates:
+red-team prompts ask about attack paths and missing preconditions, while
+blue-team prompts ask which mitigation and validation checks should enter
+secure-development review.
+
+\begin{table}[t]
+\caption{Prompting conditions and pilot observations.}
+\label{tab:prompt-conditions}
+\centering
+\scriptsize
+\begin{tabular}{@{}p{0.10\columnwidth}p{0.30\columnwidth}p{0.48\columnwidth}@{}}
+\toprule
+\textbf{Cond.} & \textbf{Input} & \textbf{Pilot signal} \\
+\midrule
+C1 & Repository only & Broad discovery; five Top-10 findings appeared in all three blind runs, but traceability was weak. \\
+C2 & ID, title, file & More targeted mitigation advice, but evidence and assumptions were still mixed. \\
+C3 & Security Context Card & Most reviewable outputs, with clearer files/lines, assumptions, and validation ideas. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The nine executions in Table~\ref{tab:prompt-conditions} are qualitative and
+support framework refinement rather than final vulnerability correctness.
+\bento{Each run is registered with its condition, prompt file, associated
+finding or card, response file, and qualitative notes, making the pilot
+inspectable even without statistical claims.} The main observation is that
+prioritized findings become more useful for AI-assisted security analysis when
+\bento{converted into cards, structured red/blue prompts, and registry entries}
+before LLM output is consumed.

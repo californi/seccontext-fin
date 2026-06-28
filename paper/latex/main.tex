@@ -1,0 +1,154 @@
+\documentclass[sigconf]{acmart}
+
+\settopmatter{printfolios=true}
+
+\copyrightyear{2026}
+\acmYear{2026}
+
+\acmConference[AISecDev 2026]
+{AISecDev 2026: Secure Software Development in the Age of AI}
+{September 8, 2026}
+{S\~ao Paulo, SP, Brazil}
+
+\setcopyright{none}
+
+\usepackage{xspace}
+\usepackage{comment}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{colortbl}
+\usepackage{graphicx}
+
+\input{commands}
+
+\begin{document}
+
+\title{SecContext-Fin: Evidence-Grounded Red/Blue LLM Security Analysis}
+
+\author{Juka Francis Pereira Gon\c{c}alves}
+\email{juka.goncalves@estudante.ufla.br}
+\affiliation{%
+  \institution{Federal University of Lavras}
+  \city{São Sebastião do Paraíso}
+  \state{Minas Gerais}
+  \country{Brazil}
+}
+
+\author{Maria J{\'u}lia Pedroso Pimenta}
+\email{maria.pimenta3@estudante.ufla.br}
+\affiliation{%
+  \institution{Federal University of Lavras}
+  \city{São Sebastião do Paraíso}
+  \state{Minas Gerais}
+  \country{Brazil}
+}
+
+\author{Bento Rafael Siqueira}
+\email{bento.siqueira@ufla.br}
+\affiliation{%
+  \institution{Federal University of Lavras}
+  \city{São Sebastião do Paraíso}
+  \state{Minas Gerais}
+  \country{Brazil}
+}
+
+\author{Diego Saqui}
+\email{diego.saqui@ufla.br}
+\affiliation{%
+  \institution{Federal University of Lavras}
+  \city{São Sebastião do Paraíso}
+  \state{Minas Gerais}
+  \country{Brazil}
+}
+
+\author{Alysson Alexander Naves Silva}
+\email{alysson.naves@ufla.br}
+\affiliation{%
+  \institution{Federal University of Lavras}
+  \city{São Sebastião do Paraíso}
+  \state{Minas Gerais}
+  \country{Brazil}
+}
+
+\begin{abstract}
+\input{0-abstract}
+\end{abstract}
+
+\keywords{
+large language models,
+AI-assisted security,
+software security,
+vulnerability analysis,
+evidence-grounded prompting,
+red-team and blue-team analysis,
+financial software,
+auditability
+}
+
+\begin{CCSXML}
+<ccs2012>
+
+<concept>
+<concept_id>10002978.10003022.10003023</concept_id>
+<concept_desc>
+Security and privacy~Software security engineering
+</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+
+<concept>
+<concept_id>10011007.10011006.10011008</concept_id>
+<concept_desc>
+Software and its engineering~Software testing and debugging
+</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{
+Security and privacy~Software security engineering
+}
+
+\ccsdesc[300]{
+Software and its engineering~Software testing and debugging
+}
+
+\renewcommand{\shortauthors}{Gon\c{c}alves et al.}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:introduction}
+\input{1-introduction}
+
+\section{Background}
+\label{sec:background}
+\input{2-background}
+
+\section{Related Work}
+\label{sec:relatedWork}
+\input{3-relatedwork}
+
+\section{SecContext-Fin Framework}
+\label{sec:framework}
+\input{4-seccontext_framework}
+
+\section{FinSim Case Study}
+\label{sec:case-study}
+\input{5-study_design_results}
+
+\section{Discussion and Conclusion}
+\label{sec:discussion-conclusion}
+\input{6-threats_validity_conclusion}
+
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

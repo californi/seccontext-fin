@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this replication package, please cite the associated SecContext-Fin paper."
+title: "SecContext-Fin: Evidence-Grounded Red/Blue LLM Security Analysis"
+authors:
+  - family-names: "Goncalves"
+    given-names: "Juka Francis Pereira"
+  - family-names: "Pimenta"
+    given-names: "Maria Julia Pedroso"
+  - family-names: "Siqueira"
+    given-names: "Bento Rafael"
+  - family-names: "Saqui"
+    given-names: "Diego"
+  - family-names: "Silva"
+    given-names: "Alysson Alexander Naves"
+year: 2026
+repository-code: "https://github.com/OWNER/seccontext-fin"
+license: "CC-BY-4.0"
+

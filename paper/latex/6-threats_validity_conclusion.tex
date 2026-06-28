@@ -1,0 +1,36 @@
+\noindent\textbf{Discussion.}
+SecContext-Fin shifts support from isolated prompts to an artifact chain:
+Top-10 FinSim finding, Security Context Card, structured red/blue prompt, LLM
+response, registry entry, human review, and knowledge reuse. This chain lets
+the same evidence support complementary work: red-team reasoning about
+exploitability and evidence gaps, and blue-team reasoning about mitigation,
+validation, and regression tests.
+
+\noindent\textbf{Open Science and AI Use.}
+\bento{We plan a public replication package at
+\url{https://github.com/OWNER/seccontext-fin} with the FinSim reference, the
+vulnerability spreadsheet, the Top-10 rationale, Security Context Cards, C1--C3
+prompts, nine LLM responses, the prompt-response registry, and reproduction
+guidelines.} \bento{AI tools were also used for grammar revision and to support
+manual activities such as prompt drafting, table organization, and comparison of
+pilot outputs; all security interpretations and paper claims were reviewed by
+the authors.}
+
+\noindent\textbf{Threats to Validity.}
+The proposal is grounded in one financial software system and one preliminary
+LLM-assisted vulnerability-analysis table. The 71 candidate findings and the
+Top-10 subset are \bento{not treated as an oracle}, and the pilot executions are
+qualitative rather than statistically powered. Results may vary with model
+provider, prompt wording, reviewer expertise, and the quality of the initial
+findings. Future work should instantiate tool prototypes, involve independent
+reviewers, and evaluate whether generated mitigation and validation tasks
+improve secure-development outcomes.
+
+\noindent\textbf{Conclusion.}
+This paper proposed SecContext-Fin, an evidence-grounded framework for turning a
+prioritized Top-10 vulnerability input into auditable red/blue LLM security
+analysis. Its contribution is a concrete artifact package: Security Context
+Cards, structured prompt templates, a prompt-response registry, and a
+knowledge-reuse record. Applied to FinSim, these artifacts show how preliminary
+vulnerability findings can be converted into evidence-aware LLM interactions
+before they influence secure-development decisions.

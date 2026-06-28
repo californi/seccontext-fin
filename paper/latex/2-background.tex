@@ -1,0 +1,30 @@
+\noindent\textbf{Financial Software Vulnerabilities.}
+Financial applications combine security-sensitive assets with Web, API, and
+service integration concerns. Prior work on fintech cybersecurity discusses
+phishing, API compromise, data leakage, and fraud-oriented attacks~\citep{kamuangu2024},
+while API-centric financial systems face risks from weak authentication,
+misconfigured endpoints, and insufficient access control~\citep{ranjan2024}.
+The OWASP Top 10 provides a vocabulary for recurring Web weaknesses such as
+injection, authentication failures, security misconfiguration, and vulnerable
+components~\citep{owasp2021}, categories visible in the FinSim findings used in
+this paper.
+
+\noindent\textbf{Evidence, Testing, and Validation.}
+Testing and vulnerability analysis are evidence-oriented activities: tests can
+reveal faults, but cannot prove their absence; candidate findings require
+confirmation; and validation depends on expected behavior, observed behavior,
+and risk reduction~\citep{frankl2000,richardson1992}. SecContext-Fin adopts the
+same stance: a finding becomes useful for LLM-supported security analysis only
+when its evidence, assumptions, and validation needs are explicit.
+
+\noindent\textbf{Secure-Development Frameworks.}
+\bento{The Secure Software Development Framework (SSDF) organizes secure
+development around preparing the organization, protecting software, producing
+well-secured software, and responding to vulnerabilities~\citep{nist2022ssdf}.}
+SecContext-Fin uses this view to organize responsibilities, artifacts,
+information dependencies, and review points. The terminology is informed by
+software-architecture research on components, relationships, constraints, and
+design decisions~\citep{perry1992foundations,garlan1994introduction,jansen2005software},
+but SecContext-Fin \bento{does not propose a complete architectural blueprint}.
+Its narrower scope is to organize evidence, cards, prompts, review records, and
+knowledge reuse for AI-assisted red/blue security analysis.
