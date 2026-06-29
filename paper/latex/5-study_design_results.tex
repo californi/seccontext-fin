@@ -42,7 +42,9 @@ finding and its evidence while adding assumptions, mitigation ideas, and
 validation ideas. We then instantiated red-team and blue-team prompt templates:
 red-team prompts ask about attack paths and missing preconditions, while
 blue-team prompts ask which mitigation and validation checks should enter
-secure-development review.
+secure-development review. \bento{The pilot therefore evaluates the
+organization of AI-assisted security work: whether progressively richer context
+helps reviewers connect an LLM answer to files, assumptions, and SSDLC actions.}
 
 \begin{table}[t]
 \caption{Prompting conditions and pilot observations.}
@@ -64,7 +66,9 @@ The nine executions in Table~\ref{tab:prompt-conditions} are qualitative and
 support framework refinement rather than final vulnerability correctness.
 \bento{Each run is registered with its condition, prompt file, associated
 finding or card, response file, and qualitative notes, making the pilot
-inspectable even without statistical claims.} The main observation is that
-prioritized findings become more useful for AI-assisted security analysis when
-\bento{converted into cards, structured red/blue prompts, and registry entries}
-before LLM output is consumed.
+inspectable even without statistical claims.} \bento{C1 is useful as a baseline
+for broad repository exploration, C2 isolates the effect of target hints, and
+C3 isolates the effect of structured security context.} The main observation is
+that prioritized findings become more useful for AI-assisted security analysis
+when \bento{converted into cards, structured red/blue prompts, and registry
+entries} before LLM output is consumed.

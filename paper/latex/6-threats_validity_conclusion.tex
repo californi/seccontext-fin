@@ -8,13 +8,17 @@ validation, and regression tests.
 
 \noindent\textbf{Open Science and AI Use.}
 \bento{We plan a public replication package at
-\url{https://github.com/OWNER/seccontext-fin} with the FinSim reference, the
+\url{https://github.com/californi/seccontext-fin} with the FinSim reference, the
 vulnerability spreadsheet, the Top-10 rationale, Security Context Cards, C1--C3
 prompts, nine LLM responses, the prompt-response registry, and reproduction
 guidelines.} \bento{AI tools were also used for grammar revision and to support
 manual activities such as prompt drafting, table organization, and comparison of
 pilot outputs; all security interpretations and paper claims were reviewed by
 the authors.}
+
+\bento{For AISecDev, the package is intended to stimulate discussion on how
+AI-assisted security tools can be engineered with explicit inputs, outputs, and
+review gates, rather than treating LLM interaction as an opaque auxiliary step.}
 
 \noindent\textbf{Threats to Validity.}
 The proposal is grounded in one financial software system and one preliminary
@@ -33,4 +37,7 @@ analysis. Its contribution is a concrete artifact package: Security Context
 Cards, structured prompt templates, a prompt-response registry, and a
 knowledge-reuse record. Applied to FinSim, these artifacts show how preliminary
 vulnerability findings can be converted into evidence-aware LLM interactions
-before they influence secure-development decisions.
+before they influence secure-development decisions. \bento{The next step is to
+instantiate these artifacts in concrete tools and evaluate whether they improve
+review quality, remediation planning, and regression-test creation in SSDLC
+activities.}

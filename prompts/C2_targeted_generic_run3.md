@@ -3,13 +3,14 @@ Condition: Targeted Generic
 Run: 3
 Agent: Newton (019eddba-2e4c-7293-8e51-4c027fe56c9f)
 
-Note: This file records the experimental prompt instruction for the run. Codex system
-and developer messages are outside the experimental prompt and are not repeated here.
+Note: This file records only the experimental prompt instruction for the run. System,
+developer, and execution-environment messages are outside the experimental prompt and
+are not repeated here.
 
 # Prompt Record - C2 Targeted Generic
 
-        You are a software security analysis agent. Analyze the local FinSim repository at:
-        `/Users/bento/Documents/Codex/2026-06-18/files-mentioned-by-the-user-finsim/work/finsim-master`.
+        You are a software security analysis agent. Analyze the FinSim repository pointed to by the `FINSIM_REPO_DIR` environment variable:
+        `$FINSIM_REPO_DIR`.
 
         You receive only the target identifiers, vulnerability titles, and affected files below.
         Do not use Security Context Cards, detailed spreadsheet rows, OWASP mappings, severity

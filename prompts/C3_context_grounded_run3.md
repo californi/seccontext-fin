@@ -3,13 +3,14 @@ Condition: Context Grounded
 Run: 3
 Agent: Pasteur (019eddba-763c-7d51-ab5f-70dcd31e46c4)
 
-Note: This file records the experimental prompt instruction for the run. Codex system
-and developer messages are outside the experimental prompt and are not repeated here.
+Note: This file records only the experimental prompt instruction for the run. System,
+developer, and execution-environment messages are outside the experimental prompt and
+are not repeated here.
 
 # Prompt Record - C3 Context Grounded
 
-        You are a software security analysis agent. Analyze the local FinSim repository at:
-        `/Users/bento/Documents/Codex/2026-06-18/files-mentioned-by-the-user-finsim/work/finsim-master`.
+        You are a software security analysis agent. Analyze the FinSim repository pointed to by the `FINSIM_REPO_DIR` environment variable:
+        `$FINSIM_REPO_DIR`.
 
         Use `analysis_outputs/security_context_cards.md` as the authoritative structured
         context for the vulnerability records. Inspect the repository to confirm evidence.

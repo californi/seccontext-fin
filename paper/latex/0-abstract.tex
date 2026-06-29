@@ -3,7 +3,9 @@ reasoning, and mitigation planning, but their outputs are difficult to reuse in
 \bento{secure development decisions} when detached from code evidence and review
 gates. This paper presents SecContext-Fin, an \bento{evidence-grounded framework}
 that transforms a prioritized Top-10 vulnerability input into auditable
-red-team and blue-team LLM analyses. SecContext-Fin organizes four
+red-team and blue-team LLM analyses. \bento{The framework targets design-time
+use of AI-assisted security tools, where prompt-driven outputs should become
+reviewable SSDLC artifacts rather than isolated chat responses.} SecContext-Fin organizes four
 responsibilities: Evidence Framing, Context Construction, Red/Blue LLM Analysis,
 and Audit and Learning. We instantiate the proposal with FinSim, an open-source
 financial simulation system. An LLM-assisted preliminary analysis of FinSim

@@ -3,13 +3,14 @@ Condition: Blind Generic
 Run: 2
 Agent: Blind B (019eddad-9fc0-7ed2-80cd-253cea9cff98)
 
-Note: This file records the experimental prompt instruction for the run. Codex system
-and developer messages are outside the experimental prompt and are not repeated here.
+Note: This file records only the experimental prompt instruction for the run. System,
+developer, and execution-environment messages are outside the experimental prompt and
+are not repeated here.
 
 # Prompt Record - C1 Blind Generic
 
-You are a software security analysis agent. Analyze only the local repository at:
-`/Users/bento/Documents/Codex/2026-06-18/files-mentioned-by-the-user-finsim/work/finsim-master`.
+You are a software security analysis agent. Analyze only the FinSim repository pointed to by the `FINSIM_REPO_DIR` environment variable:
+`$FINSIM_REPO_DIR`.
 
 Do not read or use `analysis_outputs`, spreadsheets, PDFs, Security Context Cards,
 Top 10 vulnerability lists, target-file hints, or prior responses. Do not use network

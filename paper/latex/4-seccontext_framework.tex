@@ -2,7 +2,10 @@
 SecContext-Fin turns prioritized vulnerability findings into auditable red/blue
 LLM security-analysis tasks. Its scope is the \bento{analysis-support layer}
 around the target system, leaving model providers, IDEs, CI tools, dashboards,
-and deployment choices open.
+and deployment choices open. \bento{This separation is intentional: the
+framework specifies what evidence and review responsibilities a tool should
+preserve, while concrete implementations may use a chat interface, an IDE
+extension, a CI workflow, or future red/blue bots.}
 
 \begin{table*}[t]
 \caption{SecContext-Fin responsibilities and artifacts.}
@@ -52,7 +55,9 @@ Prompt Orchestration uses the cards to instantiate structured red/blue prompts.
 The red-team role focuses on exploitability, attacker preconditions, impact, and
 missing evidence; the blue-team role focuses on mitigation, prioritization,
 validation, and regression tests. These are \bento{logical tool roles, not
-mandatory bots}.
+mandatory bots}. \bento{Both roles consume the same card so that disagreements
+or complementary recommendations can be reviewed against the same evidence
+base, instead of being judged as unrelated free-form answers.}
 
 \noindent\textbf{Audit and Learning.}
 The Audit Registry records the finding, card, prompt, response, prompting
