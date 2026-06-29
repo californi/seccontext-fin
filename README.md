@@ -12,6 +12,8 @@ Public repository URL:
 https://github.com/californi/seccontext-fin
 ```
 
+Replace `OWNER` with the GitHub user or organization that will host the repository. The same URL placeholder is marked in the paper with `\bento{}`.
+
 ## Contents
 
 ```text
